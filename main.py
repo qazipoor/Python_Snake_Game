@@ -5,33 +5,36 @@ screen.setup(width=600, height=600)
 screen.bgcolor("black")
 screen.title("Python Snake Game")
 
-# Initial tails
-tails = 3
-
-turtles = []
+move_speed = 5
+body = []
 
 # width in pixels
-width = 40
+width = 20
 # height in pixels
-height = 40
+height = 20
 
-# Creating initial snake body
-def create_tail():
+# Creating initial snake body segments
+def create_body():
     space = width
-    for i in range(tails):
-        turtle = Turtle(shape="square")
-        turtle.hideturtle()
-        turtle.penup()
-        turtle.color("white")
-        turtle.resizemode("user")
-        turtle.shapesize((width / 100) * 5, (height / 100) * 5)
+    for i in range(3):
+        segment = Turtle(shape="square")
+        segment.hideturtle()
+        segment.penup()
+        segment.color("white")
+        segment.resizemode("user")
+        segment.shapesize((width / 100) * 5, (height / 100) * 5)
         pos = i * space
-        turtle.back(pos)
-        turtle.showturtle()
-        turtles.append(turtle)
+        segment.back(pos)
+        segment.showturtle()
+        body.append(segment)
 
-create_tail()
+create_body()
 
+continue_game = True
+
+while continue_game:
+    for turtle in body:
+        turtle.forward(move_speed)
 
 
 
