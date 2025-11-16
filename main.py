@@ -9,7 +9,7 @@ screen.bgcolor("black")
 screen.title("Python Snake Game")
 
 body = []
-colors = ["red", "green", "blue", "yellow", "white"]
+colors = ["red", "green", "blue"]
 
 # width in pixels
 width = 20
@@ -36,24 +36,19 @@ create_snake()
 
 continue_game = True
 
-last_position = ()
+snake_head = body[0]
 
 while continue_game:
     screen.update()
-    # time.sleep(0.3)
+    time.sleep(0.3)
 
-    snake_head = body[0]
 
     for index in range(len(body) - 1, 0, -1):
-        if index == 1:
-            last_position = snake_head.pos()
-            snake_head.forward(space)
-        else:
-            last_position = body[index - 1].pos()
+        last_position = body[index - 1].pos()
 
         current_segment = body[index]
         current_segment.goto(last_position)
 
-
+    snake_head.forward(space)
 
 screen.exitonclick()
