@@ -45,5 +45,18 @@ class Snake:
 
         self.snake_head.forward(self.space)
 
+    def left(self):
+        self.snake_head.setheading(180)
+
+    def up(self):
+        self.snake_head.setheading(90)
+
+    def right(self):
+        self.snake_head.setheading(0)
+
+    def down(self):
+        self.snake_head.setheading(270)
+
+
 
 
