@@ -1,41 +1,58 @@
 from turtle import Screen, Turtle
+import random
+import time
 
 screen = Screen()
+screen.tracer(0)
 screen.setup(width=600, height=600)
 screen.bgcolor("black")
 screen.title("Python Snake Game")
 
-move_speed = 5
 body = []
+colors = ["red", "green", "blue", "yellow", "white"]
 
 # width in pixels
 width = 20
 # height in pixels
 height = 20
 
-# Creating initial snake body segments
-def create_body():
-    space = width
-    for i in range(3):
-        segment = Turtle(shape="square")
-        segment.hideturtle()
-        segment.penup()
-        segment.color("white")
-        segment.resizemode("user")
-        segment.shapesize((width / 100) * 5, (height / 100) * 5)
-        pos = i * space
-        segment.back(pos)
-        segment.showturtle()
-        body.append(segment)
+space = width
 
-create_body()
+# Creating initial snake body segments
+def create_snake():
+    for i in range(len(colors)):
+        new_segment = Turtle(shape="square")
+        new_segment.hideturtle()
+        new_segment.penup()
+        new_segment.color(colors[i])
+        new_segment.resizemode("user")
+        new_segment.shapesize((width / 100) * 5, (height / 100) * 5)
+        pos = i * space
+        new_segment.back(pos)
+        new_segment.showturtle()
+        body.append(new_segment)
+
+create_snake()
 
 continue_game = True
 
-while continue_game:
-    for turtle in body:
-        turtle.forward(move_speed)
+last_position = ()
 
+while continue_game:
+    screen.update()
+    # time.sleep(0.3)
+
+    snake_head = body[0]
+
+    for index in range(len(body) - 1, 0, -1):
+        if index == 1:
+            last_position = snake_head.pos()
+            snake_head.forward(space)
+        else:
+            last_position = body[index - 1].pos()
+
+        current_segment = body[index]
+        current_segment.goto(last_position)
 
 
 
