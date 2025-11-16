@@ -1,5 +1,11 @@
 from turtle import Turtle
 
+LEFT = 180
+UP = 90
+RIGHT = 0
+DOWN = 270
+
+
 class Snake:
     def __init__(self, width=20, height=20, segments=3):
         self.body = []
@@ -46,16 +52,23 @@ class Snake:
         self.snake_head.forward(self.space)
 
     def left(self):
-        self.snake_head.setheading(180)
+        if self.snake_head.heading() != RIGHT:
+            self.snake_head.setheading(LEFT)
 
     def up(self):
-        self.snake_head.setheading(90)
+        if self.snake_head.heading() != DOWN:
+            self.snake_head.setheading(UP)
+
 
     def right(self):
-        self.snake_head.setheading(0)
+        if self.snake_head.heading() != LEFT:
+            self.snake_head.setheading(RIGHT)
+
 
     def down(self):
-        self.snake_head.setheading(270)
+        if self.snake_head.heading() != UP:
+            self.snake_head.setheading(DOWN)
+
 
 
 

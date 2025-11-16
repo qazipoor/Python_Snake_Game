@@ -20,7 +20,7 @@ continue_game = True
 
 while continue_game:
     screen.update()
-    time.sleep(0.3)
+    time.sleep(0.1)
 
     snake.move()
 
